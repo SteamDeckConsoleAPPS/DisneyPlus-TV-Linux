@@ -22,7 +22,7 @@ The published **0.1.0-preview.1 source entry remains the welcome-screen host**, 
 | Video quality | 854 × 480 → 1280 × 720 observed; no confirmed 1080p or 4K |
 | Codec correction | Runtime-gated AAC selection, with actual AVC/AAC buffers and successful Widevine setup |
 | Published source entry | Welcome host; portable playback integration pending |
-| Fullscreen/resize update | New candidate passes 38 checks; runtime verification pending |
+| Fullscreen/resize update | 38 checks passing; maximize, F11 and return to maximized window confirmed |
 | Physical Steam Deck / AppImage | Pending |
 
 The user also reported other titles playing. The catalogue has not been tested title by title, and the named confirmation above is the recorded playback checkpoint. See the [sanitized research record](research/playback-2026-12-03.json).
@@ -53,7 +53,7 @@ Disney supplies the original interface, artwork and server-side rollout. The pro
 
 The public host passes mouse, touch and keyboard events to the TV interface. **F11** toggles fullscreen. Experimental standard-gamepad input maps D-pad/left stick to arrows, A to Enter and B to the TV Back key. Simulated-input checks pass; physical controller navigation inside Disney+ remains unverified.
 
-A logical 1280 × 720 interface scales within the desktop window, including letterboxing on a 1280 × 800 display. The updated development fullscreen/resize implementation still needs a live check.
+A logical 1280 × 720 interface scales within the desktop window, including letterboxing on a 1280 × 800 display. The updated development host has now passed a live user check of maximizing, F11 fullscreen and returning to the maximized window. Its measured 1920 × 1080 fullscreen layout describes the interface; decoded video resolution remains separately measured at up to 1280 × 720.
 
 ## Local data
 

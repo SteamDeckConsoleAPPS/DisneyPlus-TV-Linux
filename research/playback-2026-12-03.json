@@ -50,14 +50,14 @@
   },
   "checks": {
     "privateCandidateTestsPassed": 28,
-    "publicAudioAdapterTestsPassed": 9
+    "publicAudioAdapterTestsPassed": 9,
+    "fullscreenResizeCandidateTestsPassed": 38
   },
   "limits": [
     "No 1080p or 4K video output confirmed in this Disney+ trial.",
     "User reported several titles working, but only the named title has explicit recorded confirmation here.",
     "Portable playback integration and AppImage packaging are pending.",
-    "Physical Steam Deck operation has not been validated.",
-    "Fullscreen/resize correction is tracked separately until runtime verification."
+    "Physical Steam Deck operation has not been validated."
   ],
   "publishedAdapter": [
     {
@@ -68,5 +68,36 @@
       "path": "research/audio/audio-compat.test.cjs",
       "sha256": "9d583e68cf42e3af7129a8d85cda795f6bb62984cc9307e99c6d91cca191eb76"
     }
-  ]
+  ],
+  "windowLayout": {
+    "candidate": "v4",
+    "userConfirmedMaximize": true,
+    "userConfirmedF11": true,
+    "returnToMaximizedObserved": true,
+    "originalProfilePreserved": true,
+    "logicalViewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "measuredStates": [
+      {
+        "state": "maximized",
+        "contentWidth": 1920,
+        "contentHeight": 1048,
+        "remoteWidth": 1863,
+        "remoteHeight": 1048,
+        "zoom": 1.45546875
+      },
+      {
+        "state": "fullscreen",
+        "contentWidth": 1920,
+        "contentHeight": 1080,
+        "remoteWidth": 1920,
+        "remoteHeight": 1080,
+        "zoom": 1.5
+      }
+    ],
+    "videoResolutionInferredFromWindowSize": false,
+    "privateCheckpointSha256": "c10f75bd4318263f0bc2698f087ecd9bace8ac9518f44ceb959801faa47e3865"
+  }
 }

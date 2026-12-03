@@ -35,7 +35,7 @@ The published [audio adapter](../research/audio/audio-compat.cjs) and its [focus
 | Public welcome-host tests | 9 passing | Host resources, policies and compatibility behavior |
 | Published audio-adapter tests | 9 passing | Hook behavior, option preservation and bounded diagnostics |
 | Development playback candidate | 28 passing | Audio gate, telemetry and associated compatibility logic |
-| Fullscreen/resize candidate | 38 passing | New layout correction; live verification pending |
+| Fullscreen/resize candidate | 38 passing | Maximize, F11 and return to maximized window confirmed by the user |
 
 ```sh
 npm test
@@ -45,10 +45,22 @@ node --test research/audio/audio-compat.test.cjs
 
 The headless source check inspects local resource availability and explicitly reports that protected playback is not verified for that entry. It does not open the service or inspect account data. Offline checks supplement the recorded live trial; they do not establish stable release readiness.
 
+## Window layout verified separately
+
+The updated development host has passed the live maximize/F11 test with the original profile preserved. The runtime recorded these stable layouts:
+
+| State | Window content | Remote view | Zoom |
+| --- | --- | --- | --- |
+| Maximized | 1920 × 1048 | 1863 × 1048, centered horizontally | 1.45546875 |
+| F11 fullscreen | 1920 × 1080 | 1920 × 1080 | 1.5 |
+| Return from fullscreen | Maximized layout restored | 1863 × 1048 | 1.45546875 |
+
+These are interface dimensions, not decoded video dimensions. This window verification does not add a 1080p or 4K playback result. The public welcome-only source entry is unchanged.
+
 ## Next steps
 
 - Integrate the checked runtime, official component readiness and AAC adapter into a portable public playback launcher.
-- Verify the new fullscreen/resize candidate in a live window; keep its 38 passing checks separate from runtime confirmation.
+- Carry the verified fullscreen/resize behavior into the portable playback integration and test further display sizes.
 - Exercise audio/subtitle selection, seeking, resume and further titles.
 - Test physical Steam Deck navigation and playback, then package an AppImage with its own validation record.
 

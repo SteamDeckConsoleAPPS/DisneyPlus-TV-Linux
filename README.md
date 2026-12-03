@@ -1,59 +1,77 @@
 # Disney+ TV for Linux
 
-A small Linux host for the original, dynamically served Disney+ TV interface. Built for a television-style experience on Linux, with Steam Deck support under development.
+The original, dynamically served Disney+ television interface on Linux, with a desktop host and a Steam Deck development target.
 
-[Ελληνικά](README.el.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Roadmap](docs/ROADMAP.md)
+**Development playback now works:** sign-in, profiles and catalogue navigation have been exercised, and **Deadpool & Wolverine** has played with picture and sound. The measured stream adapted from 854 × 480 to 1280 × 720. **1080p and 4K have not been confirmed.**
+
+The published **0.1.0-preview.1 source entry remains the welcome-screen host**, pinned to Electron 44.8.0. The checked playback candidate uses a separate content-security runtime and AAC compatibility correction; portable playback integration and an AppImage are the next steps. Running `npm start` currently starts the public welcome host.
+
+[Ελληνικά](README.el.md) · [Playback findings](docs/PLAYBACK.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Roadmap](docs/ROADMAP.md)
 
 ![Original Disney+ TV welcome screen observed on Linux](docs/screenshots/disney-tv-welcome.png)
 
-*Actual Linux prototype capture, 2 December 2026, 1280 × 720. The screenshot contains the provider’s welcome screen, without a signed-in account.*
+*Actual Linux prototype capture, 2 December 2026, 1280 × 720. This is the original guest welcome screen.*
 
-## Current preview
+## Progress
 
-Version **0.1.0-preview.1** provides the source of the Linux host and its compatibility layer. The original welcome screen has loaded in a controlled Linux trial using Electron 44.8.0. **Sign-in and protected video playback have not been verified.** This is an experimental preview, with no Disney+ AppImage release yet.
-
-| Area | Status |
+| Area | Verified state |
 | --- | --- |
-| Original TV welcome interface | Observed on Linux |
-| Dynamic frontend | Loaded from Disney’s official CDN |
-| Local host and platform shim | Own source; nine offline checks passing |
-| Sign-in, profiles and video | Not tested |
-| Widevine/CDM and output quality | Pending integration and playback validation |
-| SteamOS / physical Steam Deck controls | Not tested |
+| Original TV interface | Dynamically loaded from Disney’s service |
+| Sign-in, profiles and catalogue | Working in the development playback candidate |
+| Named playback test | Deadpool & Wolverine — user confirmed picture and sound |
+| Video quality | 854 × 480 → 1280 × 720 observed; no confirmed 1080p or 4K |
+| Codec correction | Runtime-gated AAC selection, with actual AVC/AAC buffers and successful Widevine setup |
+| Published source entry | Welcome host; portable playback integration pending |
+| Fullscreen/resize update | New candidate passes 38 checks; runtime verification pending |
+| Physical Steam Deck / AppImage | Pending |
 
-## Run from source
+The user also reported other titles playing. The catalogue has not been tested title by title, and the named confirmation above is the recorded playback checkpoint. See the [sanitized research record](research/playback-2026-12-03.json).
 
-Requires Linux x86_64, Node.js 22 or newer, npm, a graphical session, and the desktop libraries required by Electron. Chromium sandbox support must be available.
+## Run the public source
+
+Requires Linux x86_64, Node.js 22 or newer, npm, a graphical session, Electron’s desktop libraries and working Chromium sandbox support.
 
 ```sh
 npm ci
 npm test
 npm run check
 npm start
-```
-
-For fullscreen:
-
-```sh
 npm start -- --fullscreen
 ```
 
-`npm run check` checks local resources without opening a browser, reading account state or contacting a service. Electron is pinned to **44.8.0**, matching the welcome-screen trial; that does not establish protected-media support.
+These commands run the **welcome host**. `npm run check` checks local resources without opening a browser, contacting the service or reading account state; its result does not validate protected playback.
+
+The published [AAC adapter](research/audio/audio-compat.cjs) is a research component and is not yet wired into this source entry. Its focused checks run separately:
+
+```sh
+node --test research/audio/audio-compat.test.cjs
+```
 
 ## Interface and controls
 
-The provider supplies the interface, artwork and server-side rollout. The project does not ship a copied frontend or hardcoded catalogue. Updates to the remote UI may appear automatically, subject to Disney’s rollout and continued host compatibility.
+Disney supplies the original interface, artwork and server-side rollout. The project does not bundle a copied frontend or hardcoded catalogue. Remote UI updates can appear dynamically, subject to Disney’s rollout and continued host compatibility.
 
-Mouse, touch and keyboard events are passed to the original interface. **F11** toggles host fullscreen. An experimental standard-gamepad translator maps the D-pad/left stick to arrows, A to Enter and B to the TV Back key. It has been exercised with simulated input; physical controller navigation inside Disney+ remains unverified.
+The public host passes mouse, touch and keyboard events to the TV interface. **F11** toggles fullscreen. Experimental standard-gamepad input maps D-pad/left stick to arrows, A to Enter and B to the TV Back key. Simulated-input checks pass; physical controller navigation inside Disney+ remains unverified.
 
-The host fits a logical 1280 × 720 interface into the window without cropping, including letterboxing for a 1280 × 800 display.
+A logical 1280 × 720 interface scales within the desktop window, including letterboxing on a 1280 × 800 display. The updated development fullscreen/resize implementation still needs a live check.
 
-## Local data and boundaries
+## Local data
 
-State is kept privately under `$XDG_CONFIG_HOME/disneyplus-tv-linux`, or `~/.config/disneyplus-tv-linux`. A fresh local installation identifier is used; the bridge reports Linux and explicitly marks the viewport as logical. It does not claim LG hardware, certification, HDR or DRM capability.
+The public host stores its own state under `$XDG_CONFIG_HOME/disneyplus-tv-linux`, or `~/.config/disneyplus-tv-linux`. Sandbox, context isolation and web security remain enabled. The compatibility layer reports Linux and a logical UI viewport; it does not manufacture TV hardware, certification, HDR or DRM capabilities.
 
-The repository contains our host, compatibility code, tests and a generic welcome screenshot. Original IPKs, proprietary frontend files, LG libraries, credentials, cookies and private diagnostics are excluded. The host keeps Chromium’s sandbox, context isolation and web security enabled, and blocks external popups and downloads.
+This repository includes our host, compatibility research, tests and selected screenshots. Account sessions, cookies, credentials, private diagnostics, proprietary frontend files and original TV packages are excluded.
+
+<!-- screenshots:start -->
+
+## Screenshots
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/disney-tv-welcome.png" alt="Original Disney+ TV welcome screen." width="480" /><br />Original Disney+ TV welcome screen.</td><td width="50%"><img src="docs/screenshots/disney-tv-home.png" alt="Original signed-in Disney+ TV home." width="480" /><br />Original signed-in Disney+ TV home.</td></tr>
+<tr><td width="50%"><img src="docs/screenshots/disney-tv-playback.png" alt="Actual video frame from the AAC-compatible playback trial." width="480" /><br />Actual video frame from the AAC-compatible playback trial.</td></tr>
+</table>
+
+<!-- screenshots:end -->
 
 ## Credits and license
 
-The host code is [MIT licensed](LICENSE). It uses [Electron](https://www.electronjs.org/). Disney+, its original interface and the artwork in the screenshot belong to their respective rightsholders and are not covered by the host’s MIT license. This is an independent project, unaffiliated with Disney.
+The host code is [MIT licensed](LICENSE) and uses [Electron](https://www.electronjs.org/). Disney+, its interface and artwork belong to their respective rightsholders. This is an independent interoperability project, unaffiliated with Disney.

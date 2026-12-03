@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-03",
+  "scope": "Checked Linux development playback candidate; separate from public welcome-only source entry",
+  "userConfirmations": [
+    {
+      "title": "Deadpool & Wolverine",
+      "picture": true,
+      "sound": true
+    }
+  ],
+  "runtime": {
+    "distribution": "Electron for Content Security",
+    "version": "44.10.1+wvcus",
+    "electronVersion": "44.10.1",
+    "ffmpegSha256": "646ce0836e5b1ac27c4bbf91d2e984856a538d814978696616461edb0f90876e"
+  },
+  "codecFinding": {
+    "localAacFixturePlayed": true,
+    "localEac3FixtureFailed": "UNSUPPORTED_CODEC",
+    "browserCanPlayTypeWasInsufficient": true,
+    "decoderProofSha256": "9f4dba3afd47fed8459290e2bd4ede3d786a62074454a011772ff02773b529d5"
+  },
+  "correction": {
+    "audioPreference": [
+      "AAC_STEREO"
+    ],
+    "providerPlaybackSessionPreferencesOnly": true,
+    "originalVideoAndDrmOptionsPreserved": true,
+    "runtimeGateRequiresMeasuredDistribution": true
+  },
+  "liveObservations": {
+    "audioCompatApplied": true,
+    "sourceBufferCodecs": [
+      "AVC",
+      "AAC"
+    ],
+    "widevineAccessAndSetKeysSucceeded": true,
+    "observedVideoDimensions": [
+      {
+        "width": 854,
+        "height": 480
+      },
+      {
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "mediaErrorsRecorded": 0
+  },
+  "checks": {
+    "privateCandidateTestsPassed": 28,
+    "publicAudioAdapterTestsPassed": 9
+  },
+  "limits": [
+    "No 1080p or 4K video output confirmed in this Disney+ trial.",
+    "User reported several titles working, but only the named title has explicit recorded confirmation here.",
+    "Portable playback integration and AppImage packaging are pending.",
+    "Physical Steam Deck operation has not been validated.",
+    "Fullscreen/resize correction is tracked separately until runtime verification."
+  ],
+  "publishedAdapter": [
+    {
+      "path": "research/audio/audio-compat.cjs",
+      "sha256": "91bcce8beb19a6143f3d0a1ebb4e28b7e2fa9ea46e6a54d83c73d725eb7ba07b"
+    },
+    {
+      "path": "research/audio/audio-compat.test.cjs",
+      "sha256": "9d583e68cf42e3af7129a8d85cda795f6bb62984cc9307e99c6d91cca191eb76"
+    }
+  ]
+}

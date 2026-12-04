@@ -1,0 +1,12 @@
+{
+  "runtime": {
+    "electron": "44.10.1",
+    "chromium": "152.0.7977.169"
+  },
+  "proofSha256": "4aaa3fe00ea544282930dce875d53feb6926c88021da0240b31f3a5c86b18ee4",
+  "AACActualPlayback": true,
+  "EAC3ActualPlayback": false,
+  "libffmpegSha256": "646ce0836e5b1ac27c4bbf91d2e984856a538d814978696616461edb0f90876e",
+  "doesNotEstablishEveryServiceRendition": true,
+  "sourceMeasurementSha256": "9f4dba3afd47fed8459290e2bd4ede3d786a62074454a011772ff02773b529d5"
+}

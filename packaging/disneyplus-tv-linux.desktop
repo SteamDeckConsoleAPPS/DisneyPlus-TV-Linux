@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Disney+ TV Linux
+Comment=Original Disney+ television interface for Linux
+Exec=disneyplus-tv-linux
+Icon=disneyplus-tv-linux
+Categories=AudioVideo;Video;TV;
+Terminal=false
+StartupWMClass=disneyplus-tv-linux

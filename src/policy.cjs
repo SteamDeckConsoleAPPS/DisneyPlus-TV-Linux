@@ -25,11 +25,14 @@ function logicalViewport(width, height) {
   const w = Math.max(1, Math.floor(1280 * scale)), h = Math.max(1, Math.floor(720 * scale));
   return { bounds: { x: Math.floor((width - w) / 2), y: Math.floor((height - h) / 2), width: w, height: h }, zoom: Math.min(w / 1280, h / 720) };
 }
-function preload(template, platform, gamepad, metadata) {
+function preload(template, platform, gamepad, metadata, audio = function () {}, audioOptions = {}) {
   if (![platform, gamepad].every(value => typeof value === 'function')) throw new Error('PRELOAD_INVALID');
-  for (const token of ['PLATFORM', 'GAMEPAD', 'METADATA']) if (!template.includes(`/*__${token}__*/null`)) throw new Error('PRELOAD_INVALID');
+  if (typeof audio !== 'function') throw new Error('PRELOAD_INVALID');
+  for (const token of ['PLATFORM', 'GAMEPAD', 'METADATA', 'AUDIO', 'AUDIO_OPTIONS']) if (!template.includes(`/*__${token}__*/null`)) throw new Error('PRELOAD_INVALID');
   return template.replace('/*__PLATFORM__*/null', platform.toString())
     .replace('/*__GAMEPAD__*/null', gamepad.toString())
-    .replace('/*__METADATA__*/null', JSON.stringify(metadata).replace(/</g, '\\u003c'));
+    .replace('/*__METADATA__*/null', JSON.stringify(metadata).replace(/</g, '\\u003c'))
+    .replace('/*__AUDIO__*/null', audio.toString())
+    .replace('/*__AUDIO_OPTIONS__*/null', JSON.stringify(audioOptions).replace(/</g, '\\u003c'));
 }
 module.exports = { ENTRY, trustedOrigin, resource, navigation, logicalViewport, preload };

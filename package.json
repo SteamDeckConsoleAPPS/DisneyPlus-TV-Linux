@@ -1,24 +1,25 @@
 {
   "name": "disneyplus-tv-linux",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "private": true,
   "license": "MIT",
   "description": "Independent Linux host for the dynamically served Disney+ TV interface",
   "productName": "DisneyPlus TV for Linux",
   "main": "src/main.cjs",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/SteamDeckConsoleAPPS/DisneyPlus-TV-Linux.git"
   },
   "scripts": {
-    "start": "electron .",
+    "start": "node scripts/run.cjs",
     "check": "node src/main.cjs --check",
-    "test": "node --test src/*.test.cjs"
+    "test": "node --test src/*.test.cjs packaging/test/*.test.cjs",
+    "build:appimage": "bash packaging/build-appimage.sh"
   },
   "devDependencies": {
-    "electron": "44.8.0"
+    "electron": "git+https://github.com/castlabs/electron-releases.git#v44.10.1+wvcus"
   }
 }
